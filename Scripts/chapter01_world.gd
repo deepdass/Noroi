@@ -79,8 +79,8 @@ func _setup_atmosphere() -> void:
 func _build_ground_and_road() -> void:
 	_add_box("Ground", Vector3(0.0, -0.38, -48.0), Vector3(66.0, 0.7, 132.0), _materials["concrete"], true)
 	_add_box("MainRoad", Vector3(0.0, 0.015, -48.0), Vector3(8.5, 0.08, 132.0), _materials["asphalt"], true)
-	_add_box("LeftSidewalk", Vector3(-5.4, 0.08, -48.0), Vector3(2.2, 0.22, 132.0), _materials["sidewalk"], true)
-	_add_box("RightSidewalk", Vector3(5.4, 0.08, -48.0), Vector3(2.2, 0.22, 132.0), _materials["sidewalk"], true)
+	_add_box("LeftSidewalk", Vector3(-5.4, 0.035, -48.0), Vector3(2.2, 0.15, 132.0), _materials["sidewalk"], true)
+	_add_box("RightSidewalk", Vector3(5.4, 0.035, -48.0), Vector3(2.2, 0.15, 132.0), _materials["sidewalk"], true)
 	_add_box("TownSquare", Vector3(0.0, 0.02, -91.0), Vector3(34.0, 0.1, 25.0), _materials["sidewalk"], true)
 	_add_box("RoadMarkingLeft", Vector3(-3.65, 0.067, -48.0), Vector3(0.07, 0.012, 132.0), _materials["paint"], false)
 	_add_box("RoadMarkingRight", Vector3(3.65, 0.067, -48.0), Vector3(0.07, 0.012, 132.0), _materials["paint"], false)
@@ -106,7 +106,7 @@ func _build_street_blocks() -> void:
 
 func _build_old_bar() -> void:
 	# Original, lightweight bar interior. The NC-licensed imported bar asset is intentionally not used.
-	_add_box("BarFloor", Vector3(-15.0, 0.05, -35.0), Vector3(12.0, 0.25, 16.0), _materials["wood"], true)
+	_add_box("BarFloor", Vector3(-15.0, -0.02, -35.0), Vector3(12.0, 0.14, 16.0), _materials["wood"], true)
 	_add_box("BarBackWall", Vector3(-21.0, 2.0, -35.0), Vector3(0.45, 4.0, 16.0), _materials["dark_plaster"], true)
 	_add_box("BarSideWallNorth", Vector3(-15.0, 2.0, -43.0), Vector3(12.0, 4.0, 0.45), _materials["dark_plaster"], true)
 	_add_box("BarSideWallSouth", Vector3(-15.0, 2.0, -27.0), Vector3(12.0, 4.0, 0.45), _materials["dark_plaster"], true)
@@ -115,7 +115,7 @@ func _build_old_bar() -> void:
 	_add_box("BarFrontWallB", Vector3(-9.0, 2.0, -30.0), Vector3(0.45, 4.0, 6.0), _materials["plaster"], true)
 	_add_box("BarEntranceHeader", Vector3(-9.0, 3.65, -35.0), Vector3(0.45, 0.7, 4.0), _materials["roof"], true)
 	_add_box("BarRoof", Vector3(-15.0, 4.15, -35.0), Vector3(12.4, 0.3, 16.4), _materials["roof"], true)
-	_add_box("BarApproach", Vector3(-7.4, 0.12, -35.0), Vector3(3.2, 0.18, 4.0), _materials["sidewalk"], true)
+	_add_box("BarApproach", Vector3(-7.4, 0.02, -35.0), Vector3(3.2, 0.12, 4.0), _materials["sidewalk"], true)
 	_add_box("BarCounter", Vector3(-16.7, 0.85, -35.0), Vector3(2.1, 1.45, 6.0), _materials["wood"], true)
 	_add_box("BarBackShelf", Vector3(-20.1, 2.1, -35.0), Vector3(0.3, 2.3, 7.0), _materials["wood"], false)
 	_add_box("BarSign", Vector3(-8.68, 4.65, -35.0), Vector3(0.18, 0.75, 4.2), _materials["warm_window"], false)
