@@ -1,18 +1,24 @@
-# Chapter 01 environment asset credits
+# Chapter 01 — abandoned hospital asset credits
 
-## Included landmark
+## Active assets
 
-- **Silent Hill 3 cathedral** — model by Katydid.
-- Source: https://sketchfab.com/3d-models/silent-hill-3-cathedral-032d086b265c492eac3f92eb427cb60e
-- License: CC BY 4.0. Attribution required; commercial use is permitted under the license terms.
+Chapter 01 uses the **PSX Abandoned Hospital — Free Edition** by Imersa Studios from:
 
-Required attribution:
-"This work is based on 'Silent Hill 3 cathedral' (https://sketchfab.com/3d-models/silent-hill-3-cathedral-032d086b265c492eac3f92eb427cb60e) by Katydid (https://sketchfab.com/Katydid.) licensed under CC-BY-4.0."
+- `assets/env/PSXAbandonedHospital/3/PSX_Abandoned_Hospital_Free/`
+- Author / source: https://imersastudios.itch.io
+- The included `LICENSE.txt` permits modification and use in personal and commercial projects, including shipping assets inside a compiled/packaged product.
+- The same license prohibits reselling, sharing, sublicensing or redistributing the asset files themselves, either as-is or modified, as a standalone pack/template/library.
 
-## Deliberately not used in this map
+The hospital scene uses the supplied patient-room and private-room prefabs, their textures, and selected medical, furniture, fixture, architecture and decal assets. Credits are appreciated by the license but are not required.
 
-The repository's "Silent Hill Old bar" model by Katydid is CC BY-NC 4.0. It is not included in Chapter01 because that license does not permit commercial use. It can be added later for a strictly non-commercial build or replaced with a suitably licensed model.
+## Other supplied packs
 
-## Environment blockout
+The Nickben12 pack copies in folders `1/` and `2/` are retained in the repository as source/reference material but are not used by the active Chapter 01 scene. Their bundled license also restricts redistribution of the raw asset files.
 
-Street, building shells, streetlights, cemetery props, road and collisions in Chapter01 are generated from primitive geometry by Scripts/chapter01_world.gd.
+## Previous environment assets
+
+The cathedral and old-bar assets remain in the repository but are not used by the current Chapter 01 hospital scene. The old-bar model has a CC BY-NC 4.0 license and is not included in this level.
+
+## Public repository reminder
+
+This repository is public. The bundled hospital-pack licenses allow using the assets inside a game, but do not grant permission to redistribute the raw source asset folders. Before keeping this repository public, move the licensed source packs out of the public Git history and provide a local setup/download step for users who obtain the assets themselves. A compiled game build can include the assets under the supplied license terms.
