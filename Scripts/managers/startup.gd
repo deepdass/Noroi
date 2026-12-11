@@ -11,5 +11,9 @@ func _on_normal_pressed() -> void:
 	get_tree().change_scene_to_file("res://Maps/Prototype.tscn")
 
 
+func _on_hospital_pressed() -> void:
+	get_tree().change_scene_to_file("res://Maps/Chapter01.tscn")
+
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()
