@@ -122,7 +122,7 @@ func _build_main_ward() -> void:
 
 	# Openings at z=16..20 and z=24..28 form the two connected cross-wings.
 	_add_wall_along_z("MainWard_LeftWall", 0.0, 0.0, 36.0, [
-		Vector2(8.0, 12.0), Vector2(16.0, 20.0), Vector2(24.0, 28.0),
+		Vector2(8.0, 12.0), Vector2(16.0, 24.0), Vector2(24.0, 28.0),
 		Vector2(32.0, 36.0)
 	], _wall_material)
 	_add_wall_along_z("MainWard_RightWall", 4.0, 0.0, 36.0, [
@@ -165,31 +165,31 @@ func _build_east_treatment_wing() -> void:
 
 func _build_west_service_wing() -> void:
 	# A second connected branch for records, staff rooms and supplies.
-	_add_box("ServiceWing_Floor", Vector3(-12.0, -0.07, 26.0), Vector3(24.0, 0.14, 4.0), _floor_material, true)
-	_add_box("ServiceWing_Ceiling", Vector3(-12.0, 3.02, 26.0), Vector3(24.0, 0.16, 4.0), _ceiling_material, false)
+	_add_box("ServiceWing_Floor", Vector3(-12.0, -0.07, 22.0), Vector3(24.0, 0.14, 4.0), _floor_material, true)
+	_add_box("ServiceWing_Ceiling", Vector3(-12.0, 3.02, 22.0), Vector3(24.0, 0.16, 4.0), _ceiling_material, false)
 
-	_place_room(PATIENT_ROOM, "Staff_Room_301", Vector3(-20.0, 0.0, 24.0), 0.0)
-	_place_room(PRIVATE_ROOM, "Records_Room_302", Vector3(-12.0, 0.0, 24.0), 0.0)
-	_place_room(PATIENT_ROOM, "Staff_Room_303", Vector3(-12.0, 0.0, 28.0), PI)
-	_place_room(PRIVATE_ROOM, "Storage_Room_304", Vector3(-4.0, 0.0, 28.0), PI)
+	_place_room(PATIENT_ROOM, "Staff_Room_301", Vector3(-20.0, 0.0, 20.0), 0.0)
+	_place_room(PRIVATE_ROOM, "Records_Room_302", Vector3(-12.0, 0.0, 20.0), 0.0)
+	_place_room(PATIENT_ROOM, "Staff_Room_303", Vector3(-12.0, 0.0, 24.0), PI)
+	_place_room(PRIVATE_ROOM, "Storage_Room_304", Vector3(-4.0, 0.0, 24.0), PI)
 
-	_add_wall_along_x("ServiceWing_LowerWall", 24.0, -24.0, 0.0, [
+	_add_wall_along_x("ServiceWing_LowerWall", 20.0, -24.0, 0.0, [
 		Vector2(-20.0, -16.0), Vector2(-12.0, -8.0)
 	], _wall_material)
-	_add_wall_along_x("ServiceWing_UpperWall", 28.0, -24.0, 0.0, [
+	_add_wall_along_x("ServiceWing_UpperWall", 24.0, -24.0, 0.0, [
 		Vector2(-16.0, -12.0), Vector2(-8.0, -4.0)
 	], _wall_material)
 
 	# The west end opens into a maintenance store through the east wall.
-	_add_box("MaintenanceStore_Floor", Vector3(-30.0, -0.07, 26.0), Vector3(12.0, 0.14, 8.0), _floor_material, true)
-	_add_box("MaintenanceStore_Ceiling", Vector3(-30.0, 3.05, 26.0), Vector3(12.0, 0.16, 8.0), _ceiling_material, false)
-	_add_wall_along_z("MaintenanceStore_WestWall", -36.0, 22.0, 30.0, [], _wall_material)
-	_add_wall_along_z("MaintenanceStore_EastWall", -24.0, 22.0, 30.0, [Vector2(24.0, 28.0)], _wall_material)
-	_add_wall_along_x("MaintenanceStore_SouthWall", 22.0, -36.0, -24.0, [], _wall_material)
-	_add_wall_along_x("MaintenanceStore_NorthWall", 30.0, -36.0, -24.0, [], _wall_material)
-	_place_prop(BIN, "Maintenance_Bin", Vector3(-34.2, 0.0, 25.8), 0.0)
-	_place_prop(CEILING_DEBRIS, "Maintenance_CeilingDamage", Vector3(-31.0, 2.7, 24.0), 0.6)
-	_add_label("MAINTENANCE  /  AUTHORIZED STAFF", Vector3(-30.0, 2.35, 22.25), 0.0, 18)
+	_add_box("MaintenanceStore_Floor", Vector3(-30.0, -0.07, 22.0), Vector3(12.0, 0.14, 8.0), _floor_material, true)
+	_add_box("MaintenanceStore_Ceiling", Vector3(-30.0, 3.05, 22.0), Vector3(12.0, 0.16, 8.0), _ceiling_material, false)
+	_add_wall_along_z("MaintenanceStore_WestWall", -36.0, 18.0, 26.0, [], _wall_material)
+	_add_wall_along_z("MaintenanceStore_EastWall", -24.0, 18.0, 26.0, [Vector2(20.0, 24.0)], _wall_material)
+	_add_wall_along_x("MaintenanceStore_SouthWall", 18.0, -36.0, -24.0, [], _wall_material)
+	_add_wall_along_x("MaintenanceStore_NorthWall", 26.0, -36.0, -24.0, [], _wall_material)
+	_place_prop(BIN, "Maintenance_Bin", Vector3(-34.2, 0.0, 21.8), 0.0)
+	_place_prop(CEILING_DEBRIS, "Maintenance_CeilingDamage", Vector3(-31.0, 2.7, 21.5), 0.6)
+	_add_label("MAINTENANCE  /  AUTHORIZED STAFF", Vector3(-30.0, 2.35, 18.25), 0.0, 18)
 
 
 func _build_reception_and_entrance() -> void:
@@ -331,8 +331,8 @@ func _add_hospital_dressing() -> void:
 	_place_prop(CEILING_DEBRIS, "MainWard_CeilingDamage", Vector3(3.35, 2.75, 12.0), 0.7)
 	_place_prop(DIRT_DECAL, "MainWard_DirtPatch", Vector3(1.5, 0.025, 13.0), 0.3, 0.8)
 	_place_prop(PAPER_DECAL, "MainWard_PaperScatter_A", Vector3(2.8, 0.025, 22.5), -0.2, 0.9)
-	_place_prop(GRAFFITI_DECAL, "ServiceWing_Graffiti", Vector3(-23.88, 1.55, 26.0), PI * 0.5)
-	_place_prop(EXIT_SIGN, "ServiceWing_ExitSign", Vector3(-1.85, 2.5, 26.0), PI * 0.5)
+	_place_prop(GRAFFITI_DECAL, "ServiceWing_Graffiti", Vector3(-23.88, 1.55, 22.0), PI * 0.5)
+	_place_prop(EXIT_SIGN, "ServiceWing_ExitSign", Vector3(-1.85, 2.5, 22.0), PI * 0.5)
 	_place_prop(POSTER, "Diagnostics_Poster", Vector3(10.08, 1.7, 42.0), -PI * 0.5)
 	_place_prop(BIN, "Ward_BioBin_01", Vector3(3.2, 0.0, 30.5), 0.0)
 	_place_prop(WHEELCHAIR, "Ward_Wheelchair_01", Vector3(1.0, 0.0, 31.0), PI * 0.5)
