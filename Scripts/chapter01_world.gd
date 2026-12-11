@@ -25,11 +25,9 @@ const TEXTURE_ROOT := "res://assets/env/PSXAbandonedHospital/3/PSX_Abandoned_Hos
 var _hospital: Node3D
 var _floor_material: StandardMaterial3D
 var _wall_material: StandardMaterial3D
-var _ward_wall_material: StandardMaterial3D
 var _ceiling_material: StandardMaterial3D
 var _wood_material: StandardMaterial3D
 var _dark_material: StandardMaterial3D
-var _sign_material: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -52,11 +50,9 @@ func _ready() -> void:
 func _create_materials() -> void:
 	_floor_material = _textured_material("T_F_VCT.png", Color(0.82, 0.84, 0.80), Vector3(1.7, 1.7, 1.7))
 	_wall_material = _textured_material("T_W_Hall.png", Color(0.78, 0.80, 0.75), Vector3(1.6, 1.6, 1.6))
-	_ward_wall_material = _textured_material("T_W_Ward.png", Color(0.78, 0.80, 0.76), Vector3(1.6, 1.6, 1.6))
 	_ceiling_material = _textured_material("T_C_Concrete.png", Color(0.68, 0.70, 0.66), Vector3(1.5, 1.5, 1.5))
 	_wood_material = _textured_material("T_wood_dark.png", Color(0.72, 0.72, 0.68), Vector3(1.2, 1.2, 1.2))
 	_dark_material = _textured_material("T_metal_graydark.png", Color(0.70, 0.73, 0.70), Vector3.ONE)
-	_sign_material = _textured_material("T_G_ExitSign.png", Color(0.82, 0.86, 0.78), Vector3.ONE)
 
 
 func _textured_material(texture_name: String, tint: Color, uv_scale: Vector3) -> StandardMaterial3D:
@@ -120,7 +116,7 @@ func _build_main_ward() -> void:
 	_place_room(PRIVATE_ROOM, "Private_Room_107", Vector3(4.0, 0.0, 10.0), -PI * 0.5)
 	_place_room(PATIENT_ROOM, "Ward_Room_108", Vector3(4.0, 0.0, 28.0), -PI * 0.5)
 
-	# Openings at z=16..20 and z=24..28 form the two connected cross-wings.
+	# Doorway gaps link the room fronts; the gaps at z=16..20 and z=24..28 lead into the two cross-wings.
 	_add_wall_along_z("MainWard_LeftWall", 0.0, 0.0, 36.0, [
 		Vector2(4.0, 8.0), Vector2(12.0, 16.0), Vector2(20.0, 32.0)
 	], _wall_material)
