@@ -150,7 +150,7 @@ func _build_east_treatment_wing() -> void:
 		Vector2(8.0, 12.0), Vector2(16.0, 20.0)
 	], _wall_material)
 	_add_wall_along_x("TreatmentWing_UpperWall", 20.0, 4.0, 28.0, [
-		Vector2(12.0, 16.0), Vector2(20.0, 24.0)
+		Vector2(8.0, 12.0), Vector2(16.0, 20.0)
 	], _wall_material)
 
 	# Treatment / resuscitation suite, open to the end of the east corridor.
@@ -286,7 +286,9 @@ func _add_room_collisions(root: Node) -> void:
 			or object_name.contains("stretcher")
 			or object_name.contains("wheelchair")
 		)
-		if not should_collide or object_name.contains("door"):
+		# Door leaves remain walk-through; the Wall_Ward_Door frame itself keeps its
+		# concave collision shape, so the opening stays passable but the surrounding wall does not.
+		if not should_collide or object_name.begins_with("door_"):
 			continue
 
 		var shape: ConcavePolygonShape3D = mesh_instance.mesh.create_trimesh_shape()
