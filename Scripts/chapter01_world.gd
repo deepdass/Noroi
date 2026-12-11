@@ -261,6 +261,17 @@ func _place_room(scene: PackedScene, room_name: String, room_position: Vector3, 
 	_hospital.add_child(room)
 	_add_room_collisions(room)
 
+	# Every prefab room gets its own low-output fluorescent spill; the original fixture
+	# meshes remain visible while the light keeps the bed and doorway readable.
+	var room_light := OmniLight3D.new()
+	room_light.name = "Room_FluorescentLight"
+	room_light.position = Vector3(2.0, 2.45, -3.0 if scene == PATIENT_ROOM else -2.0)
+	room_light.light_color = Color(0.72, 0.82, 0.72)
+	room_light.light_energy = 0.52
+	room_light.omni_range = 6.0
+	room_light.shadow_enabled = false
+	room.add_child(room_light)
+
 
 func _add_room_collisions(root: Node) -> void:
 	var pending: Array[Node] = [root]
