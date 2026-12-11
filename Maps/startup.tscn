@@ -52,7 +52,7 @@ offset_bottom = -97.1552
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 15
-text = " (Prototype / Hospital)"
+text = " (Choose a map)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
