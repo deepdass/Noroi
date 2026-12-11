@@ -70,7 +70,11 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and Input.get_mouse_mode() != Input.MOUSE_MODE_CAPTURED:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		return
+
 	if event is InputEventMouseMotion and third_person_camera_enabled and camera_pivot != null:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 			camera_yaw -= event.relative.x * mouse_sensitivity
@@ -83,6 +87,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		elif event.keycode == KEY_Q and not is_quick_turning and not is_dont_move:
 			_start_quick_turn()
+
+
+func start_shake() -> void:
+	if camera_pivot == null:
+		return
+	var original_position: Vector3 = camera_pivot.position
+	var tween: Tween = create_tween()
+	for index in range(5):
+		tween.tween_property(camera_pivot, "position", original_position + Vector3(randf_range(-0.035, 0.035), randf_range(-0.025, 0.025), 0.0), 0.045)
+	tween.tween_property(camera_pivot, "position", original_position, 0.08)
 
 
 func _apply_camera_rotation() -> void:
