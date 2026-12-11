@@ -163,15 +163,15 @@ func _build_west_service_wing() -> void:
 	_add_box("ServiceWing_Floor", Vector3(-12.0, -0.07, 26.0), Vector3(24.0, 0.14, 4.0), _floor_material, true)
 	_add_box("ServiceWing_Ceiling", Vector3(-12.0, 3.02, 26.0), Vector3(24.0, 0.16, 4.0), _ceiling_material, false)
 
-	_place_room(PATIENT_ROOM, "Staff_Room_301", Vector3(-20.0, 0.0, 28.0), 0.0)
-	_place_room(PRIVATE_ROOM, "Records_Room_302", Vector3(-12.0, 0.0, 28.0), 0.0)
-	_place_room(PATIENT_ROOM, "Staff_Room_303", Vector3(-12.0, 0.0, 24.0), PI)
-	_place_room(PRIVATE_ROOM, "Storage_Room_304", Vector3(-4.0, 0.0, 24.0), PI)
+	_place_room(PATIENT_ROOM, "Staff_Room_301", Vector3(-20.0, 0.0, 24.0), 0.0)
+	_place_room(PRIVATE_ROOM, "Records_Room_302", Vector3(-12.0, 0.0, 24.0), 0.0)
+	_place_room(PATIENT_ROOM, "Staff_Room_303", Vector3(-12.0, 0.0, 28.0), PI)
+	_place_room(PRIVATE_ROOM, "Storage_Room_304", Vector3(-4.0, 0.0, 28.0), PI)
 
-	_add_wall_along_x("ServiceWing_LowerWall", 28.0, -24.0, 0.0, [
+	_add_wall_along_x("ServiceWing_LowerWall", 24.0, -24.0, 0.0, [
 		Vector2(-20.0, -16.0), Vector2(-12.0, -8.0)
 	], _wall_material)
-	_add_wall_along_x("ServiceWing_UpperWall", 24.0, -24.0, 0.0, [
+	_add_wall_along_x("ServiceWing_UpperWall", 28.0, -24.0, 0.0, [
 		Vector2(-16.0, -12.0), Vector2(-8.0, -4.0)
 	], _wall_material)
 
