@@ -91,18 +91,42 @@ func _build_street_blocks() -> void:
 	# Their narrow gaps create alleys and sightlines without expensive interior geometry.
 	_add_building("NorthwestHouse", -14.0, -12.0, 12.0, 13.0, 7.5, -1)
 	_add_building("NortheastShop", 14.0, -13.0, 12.0, 14.0, 8.0, 1)
-	_add_building("WestTenement", -14.5, -35.0, 13.0, 17.0, 9.0, -1)
+	_build_old_bar()
 	_add_building("EastHouse", 14.0, -36.0, 12.0, 15.0, 7.0, 1)
 	_add_building("WestWorkshop", -15.0, -61.0, 14.0, 17.0, 8.5, -1)
 	_add_building("EastTenement", 15.0, -61.0, 14.0, 17.0, 9.0, 1)
 	_add_building("FarWestHouse", -15.0, -83.0, 13.0, 12.0, 7.0, -1)
-	_add_building("FarEastHouse", 15.0, -83.0, 13.0, 12.0, 7.5, 1)
 
 	# Small service alley branching toward the cemetery.
-	_add_box("AlleyGround", Vector3(19.0, 0.0, -76.0), Vector3(12.0, 0.12, 24.0), _materials["asphalt"], true)
-	_add_box("AlleyWallA", Vector3(12.8, 2.2, -76.0), Vector3(0.35, 4.4, 24.0), _materials["dark_plaster"], true)
-	_add_box("AlleyWallB", Vector3(25.2, 2.2, -76.0), Vector3(0.35, 4.4, 24.0), _materials["dark_plaster"], true)
+	_add_box("AlleyGround", Vector3(19.0, 0.0, -78.0), Vector3(12.0, 0.12, 20.0), _materials["asphalt"], true)
+	_add_box("AlleyWallA", Vector3(12.8, 2.2, -78.0), Vector3(0.35, 4.4, 20.0), _materials["dark_plaster"], true)
+	_add_box("AlleyWallB", Vector3(25.2, 2.2, -78.0), Vector3(0.35, 4.4, 20.0), _materials["dark_plaster"], true)
 
+
+
+func _build_old_bar() -> void:
+	# Original, lightweight bar interior. The NC-licensed imported bar asset is intentionally not used.
+	_add_box("BarFloor", Vector3(-15.0, 0.05, -35.0), Vector3(12.0, 0.25, 16.0), _materials["wood"], true)
+	_add_box("BarBackWall", Vector3(-21.0, 2.0, -35.0), Vector3(0.45, 4.0, 16.0), _materials["dark_plaster"], true)
+	_add_box("BarSideWallNorth", Vector3(-15.0, 2.0, -43.0), Vector3(12.0, 4.0, 0.45), _materials["dark_plaster"], true)
+	_add_box("BarSideWallSouth", Vector3(-15.0, 2.0, -27.0), Vector3(12.0, 4.0, 0.45), _materials["dark_plaster"], true)
+	# Entrance faces the main street; the middle remains open.
+	_add_box("BarFrontWallA", Vector3(-9.0, 2.0, -40.0), Vector3(0.45, 4.0, 6.0), _materials["plaster"], true)
+	_add_box("BarFrontWallB", Vector3(-9.0, 2.0, -30.0), Vector3(0.45, 4.0, 6.0), _materials["plaster"], true)
+	_add_box("BarEntranceHeader", Vector3(-9.0, 3.65, -35.0), Vector3(0.45, 0.7, 4.0), _materials["roof"], true)
+	_add_box("BarRoof", Vector3(-15.0, 4.15, -35.0), Vector3(12.4, 0.3, 16.4), _materials["roof"], true)
+	_add_box("BarApproach", Vector3(-7.4, 0.12, -35.0), Vector3(3.2, 0.18, 4.0), _materials["sidewalk"], true)
+	_add_box("BarCounter", Vector3(-16.7, 0.85, -35.0), Vector3(2.1, 1.45, 6.0), _materials["wood"], true)
+	_add_box("BarBackShelf", Vector3(-20.1, 2.1, -35.0), Vector3(0.3, 2.3, 7.0), _materials["wood"], false)
+	_add_box("BarSign", Vector3(-8.68, 4.65, -35.0), Vector3(0.18, 0.75, 4.2), _materials["warm_window"], false)
+	var interior_light := OmniLight3D.new()
+	interior_light.name = "BarWarmLight"
+	interior_light.position = Vector3(-15.0, 3.15, -35.0)
+	interior_light.light_color = Color(1.0, 0.58, 0.32)
+	interior_light.light_energy = 0.8
+	interior_light.omni_range = 8.0
+	interior_light.shadow_enabled = false
+	world_root.add_child(interior_light)
 
 func _add_building(building_name: String, center_x: float, center_z: float, width: float, depth: float, height: float, side: int) -> void:
 	var center := Vector3(center_x, height * 0.5, center_z)
