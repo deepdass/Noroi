@@ -138,7 +138,7 @@ func _update_movement(delta: float) -> void:
 	if Input.is_action_just_pressed("fire") and current_state == State.AIMING and can_fire:
 		can_fire = false
 		fired = true
-		var muzzle: Node3D = MUZZLE.instantiate()
+		var muzzle: Node3D = MUZZLE.instantiate() as Node3D
 		marker_3d.get_parent().add_child(muzzle)
 		muzzle.global_position = marker_3d.global_position
 		audio_stream_player.play()
@@ -176,12 +176,14 @@ func _update_movement(delta: float) -> void:
 		ray_cast_3d.enabled = false
 		allreadyfix = false
 
+	if ray_cast_3d.enabled and fired:
+		ray_cast_3d.force_raycast_update()
 	if ray_cast_3d.enabled and ray_cast_3d.is_colliding() and fired:
 		var collider: Object = ray_cast_3d.get_collider()
 		if collider != null and collider.has_method("do_damage"):
 			collider.do_damage(35)
 			if not collider.get("died_after_crawl"):
-				var blood: Node3D = BLOOD_EFFECT.instantiate()
+				var blood: Node3D = BLOOD_EFFECT.instantiate() as Node3D
 				get_tree().current_scene.add_child(blood)
 				blood.global_position = ray_cast_3d.get_collision_point()
 				blood.rotation = rotation
