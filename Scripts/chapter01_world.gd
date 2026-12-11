@@ -154,7 +154,7 @@ func _build_east_treatment_wing() -> void:
 	], _wall_material)
 
 	# Treatment / resuscitation suite, open to the end of the east corridor.
-	_build_department_room("ResuscitationSuite", Vector3(28.0, 0.0, 12.0), Vector3(12.0, 12.0), Vector2(16.0, 20.0))
+	_build_department_room("ResuscitationSuite", Vector3(28.0, 0.0, 12.0), Vector2(12.0, 12.0), Vector2(16.0, 20.0))
 	_place_prop(STRETCHER, "Resus_Stretcher_A", Vector3(31.5, 0.0, 15.0), PI * 0.5)
 	_place_prop(STRETCHER, "Resus_Stretcher_B", Vector3(37.0, 0.0, 18.0), -PI * 0.5)
 	_place_prop(WHEELCHAIR, "Resus_Wheelchair", Vector3(39.2, 0.0, 14.0), PI * 0.4)
@@ -180,8 +180,13 @@ func _build_west_service_wing() -> void:
 		Vector2(-16.0, -12.0), Vector2(-8.0, -4.0)
 	], _wall_material)
 
-	# The west end is a closed supply / maintenance area, not an abrupt void.
-	_build_department_room("MaintenanceStore", Vector3(-36.0, 0.0, 22.0), Vector3(12.0, 8.0), Vector2(24.0, 28.0))
+	# The west end opens into a maintenance store through the east wall.
+	_add_box("MaintenanceStore_Floor", Vector3(-30.0, -0.07, 26.0), Vector3(12.0, 0.14, 8.0), _floor_material, true)
+	_add_box("MaintenanceStore_Ceiling", Vector3(-30.0, 3.05, 26.0), Vector3(12.0, 0.16, 8.0), _ceiling_material, false)
+	_add_wall_along_z("MaintenanceStore_WestWall", -36.0, 22.0, 30.0, [], _wall_material)
+	_add_wall_along_z("MaintenanceStore_EastWall", -24.0, 22.0, 30.0, [Vector2(24.0, 28.0)], _wall_material)
+	_add_wall_along_x("MaintenanceStore_SouthWall", 22.0, -36.0, -24.0, [], _wall_material)
+	_add_wall_along_x("MaintenanceStore_NorthWall", 30.0, -36.0, -24.0, [], _wall_material)
 	_place_prop(BIN, "Maintenance_Bin", Vector3(-34.2, 0.0, 25.8), 0.0)
 	_place_prop(CEILING_DEBRIS, "Maintenance_CeilingDamage", Vector3(-31.0, 2.7, 24.0), 0.6)
 	_add_label("MAINTENANCE  /  AUTHORIZED STAFF", Vector3(-30.0, 2.35, 22.25), 0.0, 18)
@@ -235,7 +240,7 @@ func _build_diagnostics_wing() -> void:
 	], _wall_material)
 
 	# Imaging room at the far end, connected through a wide opening.
-	_build_department_room("ImagingSuite", Vector3(34.0, 0.0, 36.0), Vector3(12.0, 12.0), Vector2(40.0, 44.0))
+	_build_department_room("ImagingSuite", Vector3(34.0, 0.0, 36.0), Vector2(12.0, 12.0), Vector2(40.0, 44.0))
 	_place_prop(STRETCHER, "Imaging_Stretcher", Vector3(38.0, 0.0, 41.0), PI * 0.5)
 	_place_prop(WHEELCHAIR, "Imaging_Wheelchair", Vector3(42.0, 0.0, 38.0), -0.5)
 	_place_prop(IV_POLE, "Imaging_IVStand", Vector3(40.5, 0.0, 45.0), 0.0)
