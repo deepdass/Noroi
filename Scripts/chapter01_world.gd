@@ -386,9 +386,9 @@ func _add_box(box_name: String, box_position: Vector3, box_size: Vector3, materi
 	_hospital.add_child(body)
 
 
-func _add_wall_along_z(wall_name: String, x: float, z_start: float, z_end: float, openings: Array[Vector2], material: Material) -> void:
+func _add_wall_along_z(wall_name: String, x: float, z_start: float, z_end: float, openings: Array, material: Material) -> void:
 	var cursor := z_start
-	for opening in openings:
+	for opening: Vector2 in openings:
 		var open_start := clampf(opening.x, z_start, z_end)
 		var open_end := clampf(opening.y, z_start, z_end)
 		if open_start > cursor + 0.01:
@@ -400,9 +400,9 @@ func _add_wall_along_z(wall_name: String, x: float, z_start: float, z_end: float
 		_add_box(wall_name + "_Segment", Vector3(x, 1.5, (cursor + z_end) * 0.5), Vector3(0.16, 3.0, segment_length), material, true)
 
 
-func _add_wall_along_x(wall_name: String, z: float, x_start: float, x_end: float, openings: Array[Vector2], material: Material) -> void:
+func _add_wall_along_x(wall_name: String, z: float, x_start: float, x_end: float, openings: Array, material: Material) -> void:
 	var cursor := x_start
-	for opening in openings:
+	for opening: Vector2 in openings:
 		var open_start := clampf(opening.x, x_start, x_end)
 		var open_end := clampf(opening.y, x_start, x_end)
 		if open_start > cursor + 0.01:
