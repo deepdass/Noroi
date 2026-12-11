@@ -113,7 +113,7 @@ func _build_main_ward() -> void:
 	_place_room(PATIENT_ROOM, "Ward_Room_102", Vector3(0.0, 0.0, 8.0), PI * 0.5)
 	_place_room(PRIVATE_ROOM, "Private_Room_103", Vector3(0.0, 0.0, 16.0), PI * 0.5)
 	_place_room(PATIENT_ROOM, "Ward_Room_104", Vector3(0.0, 0.0, 24.0), PI * 0.5)
-	_place_room(PRIVATE_ROOM, "Private_Room_105", Vector3(0.0, 0.0, 34.0), PI * 0.5)
+	_place_room(PRIVATE_ROOM, "Private_Room_105", Vector3(0.0, 0.0, 32.0), PI * 0.5)
 
 	# Right-hand rooms face the same corridor from x = 4.
 	_place_room(PATIENT_ROOM, "Ward_Room_106", Vector3(4.0, 0.0, 4.0), -PI * 0.5)
@@ -122,8 +122,8 @@ func _build_main_ward() -> void:
 
 	# Openings at z=16..20 and z=24..28 form the two connected cross-wings.
 	_add_wall_along_z("MainWard_LeftWall", 0.0, 0.0, 36.0, [
-		Vector2(4.0, 8.0), Vector2(12.0, 16.0), Vector2(20.0, 24.0),
-		Vector2(24.0, 28.0), Vector2(30.0, 34.0)
+		Vector2(8.0, 12.0), Vector2(16.0, 20.0), Vector2(24.0, 28.0),
+		Vector2(32.0, 36.0)
 	], _wall_material)
 	_add_wall_along_z("MainWard_RightWall", 4.0, 0.0, 36.0, [
 		Vector2(4.0, 8.0), Vector2(10.0, 14.0), Vector2(16.0, 20.0),
@@ -150,7 +150,7 @@ func _build_east_treatment_wing() -> void:
 		Vector2(8.0, 12.0), Vector2(16.0, 20.0)
 	], _wall_material)
 	_add_wall_along_x("TreatmentWing_UpperWall", 20.0, 4.0, 28.0, [
-		Vector2(8.0, 12.0), Vector2(16.0, 20.0)
+		Vector2(12.0, 16.0), Vector2(16.0, 20.0)
 	], _wall_material)
 
 	# Treatment / resuscitation suite, open to the end of the east corridor.
@@ -236,7 +236,7 @@ func _build_diagnostics_wing() -> void:
 		Vector2(14.0, 18.0), Vector2(22.0, 26.0)
 	], _wall_material)
 	_add_wall_along_x("Diagnostics_UpperWall", 44.0, 10.0, 34.0, [
-		Vector2(14.0, 18.0), Vector2(22.0, 26.0)
+		Vector2(14.0, 18.0), Vector2(26.0, 30.0)
 	], _wall_material)
 
 	# Imaging room at the far end, connected through a wide opening.
