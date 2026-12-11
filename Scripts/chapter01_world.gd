@@ -216,7 +216,7 @@ func _add_mesh_collisions(root: Node) -> void:
 		for child in current.get_children():
 			pending.append(child)
 		if current is MeshInstance3D and current.mesh != null and current.mesh.get_surface_count() > 0:
-			var shape := current.mesh.create_trimesh_shape()
+			var shape: ConcavePolygonShape3D = current.mesh.create_trimesh_shape()
 			if shape != null:
 				var body := StaticBody3D.new()
 				body.name = "GeneratedStaticCollision"
