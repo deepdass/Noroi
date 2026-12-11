@@ -175,7 +175,11 @@ func _on_bite_bef_limit_timeout() -> void:
 	player.is_dont_move = true
 	bite_timer.start()
 	await get_tree().create_timer(1.05).timeout
-	get_viewport().get_camera_3d().start_shake()
+	var active_camera: Camera3D = get_viewport().get_camera_3d()
+	if active_camera != null and active_camera.has_method("start_shake"):
+		active_camera.call("start_shake")
+	elif is_instance_valid(player) and player.has_method("start_shake"):
+		player.call("start_shake")
 
 func blood_effect_onbite():
 	player.take_damage()
